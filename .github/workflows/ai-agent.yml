@@ -132,7 +132,8 @@ jobs:
               budget: `💸 Today's AI budget is used up, so the *${name} agent* didn't start on ${link}.`,
               busy: `⏳ Too many agents are working, so the *${name} agent* didn't start on ${link}.`,
             }[RESULT] ?? `⚠️ The *${name} agent* couldn't be started on ${link}. <${runUrl}|Workflow run>`);
-            core.setOutput('result', RESULT);
+            // Not `result`: github-script overwrites that output with the script's return value.
+            core.setOutput('outcome', RESULT);
 
             if (RESULT !== 'started' && ISSUE && !PR) {
               // Release the issue so it can be picked up again.
@@ -149,8 +150,8 @@ jobs:
           TEXT: ${{ steps.report.outputs.slack }}
           # Starts go to the activity channel; anything that went wrong to alerts and the developer on duty.
           TO: >-
-            ${{ steps.report.outputs.result == 'started'
+            ${{ steps.report.outputs.outcome == 'started'
               && (vars.SLACK_CHANNEL_ACTIVITY || 'fugazi-ai-activity')
-              || format('{0} {1}', vars.SLACK_CHANNEL_ALERTS || 'fugazi-alerts', steps.report.outputs.result != 'busy' && vars.SLACK_ON_DUTY || '') }}
+              || format('{0} {1}', vars.SLACK_CHANNEL_ALERTS || 'fugazi-alerts', steps.report.outputs.outcome != 'busy' && vars.SLACK_ON_DUTY || '') }}
         run: .github/scripts/slack-alert.sh
 
