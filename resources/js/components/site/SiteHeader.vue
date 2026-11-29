@@ -32,6 +32,11 @@ const links = [
     { title: 'Contact', href: contact() },
 ];
 
+// The red "destructive" variant has no dark-mode hover and a faint focus ring,
+// so the Sign up buttons get a visible hover shade and a stronger ring.
+const signUpClass =
+    'dark:hover:bg-destructive/80 focus-visible:ring-destructive/50 dark:focus-visible:ring-destructive/50';
+
 function openFromMobile(modal: 'login' | 'register'): void {
     mobileOpen.value = false;
     open(modal);
@@ -82,7 +87,8 @@ function openFromMobile(modal: 'login' | 'register'): void {
                         Log in
                     </Button>
                     <Button
-                        class="hidden sm:inline-flex"
+                        variant="destructive"
+                        :class="cn('hidden sm:inline-flex', signUpClass)"
                         data-test="open-register"
                         @click="open('register')"
                     >
@@ -141,7 +147,11 @@ function openFromMobile(modal: 'login' | 'register'): void {
                                     @click="openFromMobile('login')"
                                     >Log in</Button
                                 >
-                                <Button @click="openFromMobile('register')">
+                                <Button
+                                    variant="destructive"
+                                    :class="signUpClass"
+                                    @click="openFromMobile('register')"
+                                >
                                     <UserPlus
                                         class="size-4"
                                         aria-hidden="true"
