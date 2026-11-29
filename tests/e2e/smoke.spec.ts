@@ -117,6 +117,13 @@ test('the header "Sign up" button opens the register modal', async ({
     // The icon is decorative, so it's hidden from screen readers.
     await expect(signUp.locator('svg')).toHaveAttribute('aria-hidden', 'true');
 
+    // Sign up is red; Log in keeps its own style.
+    await expect(signUp).toHaveAttribute('data-variant', 'destructive');
+    await expect(signUp).toHaveClass(/(^|\s)bg-destructive(\s|$)/);
+    const logIn = menu.getByRole('button', { name: 'Log in', exact: true });
+    await expect(logIn).not.toHaveAttribute('data-variant', 'destructive');
+    await expect(logIn).not.toHaveClass(/(^|\s)bg-destructive(\s|$)/);
+
     await signUp.click();
     const modal = page.getByTestId('auth-modal');
     await expect(modal).toBeVisible();
