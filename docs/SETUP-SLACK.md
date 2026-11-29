@@ -86,6 +86,7 @@ Private channels: `/invite @Fugazi AI` there too.
 | --------------------------------------------- | ---------------------------------------------------- |
 | An agent starts (with a link to watch it)     | #fugazi-ai-activity                                  |
 | An agent couldn't start (budget, error)       | #fugazi-alerts + DM on duty                          |
+| Triage asked the reporter a question          | #fugazi-alerts + DM on duty                          |
 | The Merge Gate merged a PR                    | #fugazi-ai-activity                                  |
 | The Merge Gate says a person must review a PR | #fugazi-reviews (with the failed rules) + DM on duty |
 | The Deploy Gate ships, or needs a developer   | #fugazi-deploys (+ DM on duty when it needs one)     |
