@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { LogOut, Menu, UserRound } from '@lucide/vue';
+import { LogOut, Menu, UserPlus, UserRound } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import ThemeToggle from '@/components/site/ThemeToggle.vue';
@@ -86,6 +86,7 @@ function openFromMobile(modal: 'login' | 'register'): void {
                         data-test="open-register"
                         @click="open('register')"
                     >
+                        <UserPlus class="size-4" aria-hidden="true" />
                         Sign up
                     </Button>
                 </template>
@@ -140,9 +141,13 @@ function openFromMobile(modal: 'login' | 'register'): void {
                                     @click="openFromMobile('login')"
                                     >Log in</Button
                                 >
-                                <Button @click="openFromMobile('register')"
-                                    >Sign up</Button
-                                >
+                                <Button @click="openFromMobile('register')">
+                                    <UserPlus
+                                        class="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    Sign up
+                                </Button>
                             </template>
                         </div>
                     </SheetContent>

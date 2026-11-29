@@ -29,6 +29,8 @@ test('a visitor can register, set their name and log out', async ({ page }) => {
 
     await expect(page).toHaveURL(/\/account$/);
     await expect(page.getByText('Your account is ready')).toBeVisible();
+    await expect(page.getByTestId('user-menu')).toBeVisible();
+    await expect(page.getByTestId('open-register')).toHaveCount(0);
 
     await page.getByLabel('First name').fill('Eve');
     await page.getByLabel('Last name').fill('Tester');
@@ -111,7 +113,11 @@ test('the header "Sign up" button opens the register modal', async ({
         menu.getByRole('button', { name: 'Register', exact: true }),
     ).toHaveCount(0);
 
-    await menu.getByRole('button', { name: 'Sign up', exact: true }).click();
+    const signUp = menu.getByRole('button', { name: 'Sign up', exact: true });
+    // The icon is decorative, so it's hidden from screen readers.
+    await expect(signUp.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    await signUp.click();
     const modal = page.getByTestId('auth-modal');
     await expect(modal).toBeVisible();
     await expect(
