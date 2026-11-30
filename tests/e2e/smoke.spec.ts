@@ -132,6 +132,33 @@ test('the header "Sign up" button opens the register modal', async ({
     ).toBeVisible();
 });
 
+test('the "Log in" buttons are green and open the login modal', async ({
+    page,
+    isMobile,
+}) => {
+    await page.goto('/');
+    if (isMobile) {
+        await page.getByRole('button', { name: 'Open menu' }).click();
+    }
+    const menu = isMobile ? page.getByRole('dialog') : page.getByRole('banner');
+
+    const logIn = menu.getByRole('button', { name: 'Log in', exact: true });
+    await expect(logIn).toHaveAttribute('data-variant', 'success');
+    await expect(logIn).toHaveClass(/(^|\s)bg-success(\s|$)/);
+
+    // Sign up keeps its own red style.
+    const signUp = menu.getByRole('button', { name: 'Sign up', exact: true });
+    await expect(signUp).toHaveAttribute('data-variant', 'destructive');
+
+    await logIn.click();
+    const modal = page.getByTestId('auth-modal');
+    await expect(modal).toBeVisible();
+    const submit = modal.getByTestId('login-button');
+    await expect(submit).toHaveText('Log in');
+    await expect(submit).toHaveAttribute('data-variant', 'success');
+    await expect(submit).toHaveClass(/(^|\s)bg-success(\s|$)/);
+});
+
 test('the contact form sends a message', async ({ page }) => {
     await page.goto('/contact');
     await page.getByLabel('Your name').fill('Smoke Test');

@@ -62,6 +62,7 @@ const emit = defineEmits<{ success: []; switch: [] }>();
 
         <Button
             type="submit"
+            variant="success"
             class="w-full"
             :disabled="processing"
             data-test="login-button"
