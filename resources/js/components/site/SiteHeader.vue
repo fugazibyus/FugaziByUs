@@ -79,7 +79,7 @@ function openFromMobile(modal: 'login' | 'register'): void {
                 </template>
                 <template v-else>
                     <Button
-                        variant="ghost"
+                        variant="success"
                         class="hidden sm:inline-flex"
                         data-test="open-login"
                         @click="open('login')"
@@ -143,7 +143,7 @@ function openFromMobile(modal: 'login' | 'register'): void {
                             </template>
                             <template v-else>
                                 <Button
-                                    variant="outline"
+                                    variant="success"
                                     @click="openFromMobile('login')"
                                     >Log in</Button
                                 >
