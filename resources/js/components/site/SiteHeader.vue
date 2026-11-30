@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { LogOut, Menu, UserRound } from '@lucide/vue';
+import { LogOut, Menu, UserPlus, UserRound } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import ThemeToggle from '@/components/site/ThemeToggle.vue';
@@ -31,6 +31,11 @@ const links = [
     { title: 'AI Workflow', href: aiWorkflow() },
     { title: 'Contact', href: contact() },
 ];
+
+// The red "destructive" variant has no dark-mode hover and a faint focus ring,
+// so the Sign up buttons get a visible hover shade and a stronger ring.
+const signUpClass =
+    'dark:hover:bg-destructive/80 focus-visible:ring-destructive/50 dark:focus-visible:ring-destructive/50';
 
 function openFromMobile(modal: 'login' | 'register'): void {
     mobileOpen.value = false;
@@ -82,10 +87,12 @@ function openFromMobile(modal: 'login' | 'register'): void {
                         Log in
                     </Button>
                     <Button
-                        class="hidden sm:inline-flex"
+                        variant="destructive"
+                        :class="cn('hidden sm:inline-flex', signUpClass)"
                         data-test="open-register"
                         @click="open('register')"
                     >
+                        <UserPlus class="size-4" aria-hidden="true" />
                         Sign up
                     </Button>
                 </template>
@@ -140,9 +147,17 @@ function openFromMobile(modal: 'login' | 'register'): void {
                                     @click="openFromMobile('login')"
                                     >Log in</Button
                                 >
-                                <Button @click="openFromMobile('register')"
-                                    >Sign up</Button
+                                <Button
+                                    variant="destructive"
+                                    :class="signUpClass"
+                                    @click="openFromMobile('register')"
                                 >
+                                    <UserPlus
+                                        class="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    Sign up
+                                </Button>
                             </template>
                         </div>
                     </SheetContent>

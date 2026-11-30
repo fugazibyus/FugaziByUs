@@ -24,13 +24,13 @@ A developer can always merge a PR and run the **Deploy** workflow by hand, whate
 
 ## Where alerts go
 
-| Slack channel         | What arrives                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| `#fugazi-alerts`      | Agent failures, budget used up, pause and resume                        |
-| `#fugazi-deploys`     | Every production deploy, and failed deploys of either environment       |
-| `#fugazi-reviews`     | Pull requests waiting for a person, with the Merge Gate's reason        |
-| `#fugazi-ai-activity` | Agents starting and finishing                                           |
-| DM                    | The developer on duty (`SLACK_ON_DUTY`) for failures and failed deploys |
+| Slack channel         | What arrives                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| `#fugazi-alerts`      | Agent failures, budget used up, issues waiting for an answer (`ai:needs-info`), pause and resume      |
+| `#fugazi-deploys`     | Every production deploy, and failed deploys of either environment                                     |
+| `#fugazi-reviews`     | Pull requests waiting for a person, with the Merge Gate's reason                                      |
+| `#fugazi-ai-activity` | Agents starting and finishing                                                                         |
+| DM                    | The developer on duty (`SLACK_ON_DUTY`) for failures, failed deploys and issues waiting for an answer |
 
 ---
 

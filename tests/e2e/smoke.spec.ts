@@ -29,6 +29,8 @@ test('a visitor can register, set their name and log out', async ({ page }) => {
 
     await expect(page).toHaveURL(/\/account$/);
     await expect(page.getByText('Your account is ready')).toBeVisible();
+    await expect(page.getByTestId('user-menu')).toBeVisible();
+    await expect(page.getByTestId('open-register')).toHaveCount(0);
 
     await page.getByLabel('First name').fill('Eve');
     await page.getByLabel('Last name').fill('Tester');
@@ -111,7 +113,18 @@ test('the header "Sign up" button opens the register modal', async ({
         menu.getByRole('button', { name: 'Register', exact: true }),
     ).toHaveCount(0);
 
-    await menu.getByRole('button', { name: 'Sign up', exact: true }).click();
+    const signUp = menu.getByRole('button', { name: 'Sign up', exact: true });
+    // The icon is decorative, so it's hidden from screen readers.
+    await expect(signUp.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    // Sign up is red; Log in keeps its own style.
+    await expect(signUp).toHaveAttribute('data-variant', 'destructive');
+    await expect(signUp).toHaveClass(/(^|\s)bg-destructive(\s|$)/);
+    const logIn = menu.getByRole('button', { name: 'Log in', exact: true });
+    await expect(logIn).not.toHaveAttribute('data-variant', 'destructive');
+    await expect(logIn).not.toHaveClass(/(^|\s)bg-destructive(\s|$)/);
+
+    await signUp.click();
     const modal = page.getByTestId('auth-modal');
     await expect(modal).toBeVisible();
     await expect(
@@ -189,6 +202,26 @@ test('contact FAQ answers open and close by mouse and keyboard', async ({
     await expect(answer).toBeVisible();
     await page.keyboard.press('Space');
     await expect(answer).toBeHidden();
+});
+
+test('the AI workflow section title shows the same icon as the section menu', async ({
+    page,
+}) => {
+    const heading = page.getByRole('heading', { level: 2 });
+    const headingIcon = page.getByTestId('section-heading-icon');
+    const menuIcon = (id: string) =>
+        page.getByTestId(`section-${id}`).locator('svg').innerHTML();
+
+    await page.goto('/ai-workflow#agents');
+    await expect(heading).toHaveAccessibleName('Agents');
+    await expect(headingIcon).toBeVisible();
+    await expect(headingIcon).toHaveAttribute('aria-hidden', 'true');
+    expect(await headingIcon.innerHTML()).toBe(await menuIcon('agents'));
+
+    await page.getByTestId('section-faq').click();
+    await expect(heading).toHaveAccessibleName('FAQ by role');
+    await expect(heading).toBeFocused();
+    expect(await headingIcon.innerHTML()).toBe(await menuIcon('faq'));
 });
 
 test('the AI workflow "Back to top" button appears after scrolling and works by keyboard', async ({
